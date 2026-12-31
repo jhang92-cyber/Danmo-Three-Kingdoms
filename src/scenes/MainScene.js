@@ -261,6 +261,8 @@ export default class MainScene extends Phaser.Scene {
       if (pauseEl) pauseEl.destroy();
     }
   }
+
+  toggleSpeed() {
     this.gameSpeed = this.gameSpeed === 1 ? 2 : 1;
     this.physics.world.timeScale = 1 / this.gameSpeed;
     this.time.timeScale = this.gameSpeed;
