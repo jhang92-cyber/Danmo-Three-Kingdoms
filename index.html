@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>墨三國 - 水墨三國塔防</title>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+  <style>
+    body { margin: 0; background: #1a1a1a; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; }
+    canvas { border: 2px solid #444; }
+    #error { position: fixed; top: 20px; left: 20px; color: #ff6666; background: #000; padding: 12px; max-width: 80%; display: none; white-space: pre-wrap; z-index: 100; }
+  </style>
+</head>
+<body>
+  <div id="error"></div>
+  <script type="module">
+    // 捕捉模組載入錯誤（GitHub Pages 常見）
+    window.addEventListener('error', (e) => {
+      const err = document.getElementById('error');
+      err.style.display = 'block';
+      err.textContent = '載入錯誤：\n' + (e.message || e.error || '未知錯誤') + '\n\n請確認檔案路徑與大小寫正確。';
+    });
+
+    try {
+      await import('./src/main.js');
+    } catch (err) {
+      const el = document.getElementById('error');
+      el.style.display = 'block';
+      el.textContent = '無法載入遊戲：\n' + err.message + '\n\n可能原因：\n1. 檔案路徑錯誤\n2. GitHub Pages 大小寫問題\n3. 模組檔案缺失';
+      console.error(err);
+    }
+  </script>
+</body>
+</html>
