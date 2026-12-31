@@ -38,7 +38,7 @@ export default class MainScene extends Phaser.Scene {
     this.cameras.main.setBackgroundColor('#2a2a2a');
 
     // 從關卡選擇取得關卡
-    const levelId = data?.levelId || 2;
+    const levelId = (data && data.levelId) ? data.levelId : 2;
     this.currentLevel = getLevel(levelId) || getLevel(1);
     this.path = this.currentLevel.path;
     this.spotPositions = this.currentLevel.spots;
@@ -67,7 +67,7 @@ export default class MainScene extends Phaser.Scene {
     this.livesText = this.add.text(20, 16, `生命: ${this.lives}`, { fontSize: '22px', fill: '#fff' });
     this.moneyText = this.add.text(180, 16, `軍餉: ${this.money}`, { fontSize: '22px', fill: '#ffd700' });
     this.waveText = this.add.text(380, 16, `波次: 0`, { fontSize: '22px', fill: '#aaa' });
-    this.levelText = this.add.text(20, 48, this.currentLevel?.name || '虎牢關', { fontSize: '16px', fill: '#aaa' });
+    this.levelText = this.add.text(20, 48, (this.currentLevel && this.currentLevel.name) || '虎牢關', { fontSize: '16px', fill: '#aaa' });
 
     // 暫停 / 重新開始
     this.pauseBtn = this.add.text(980, 16, '暫停', {
@@ -244,7 +244,7 @@ export default class MainScene extends Phaser.Scene {
   }
 
   hideTowerInfo() {
-    this.infoText?.destroy();
+    if (this.infoText) this.infoText.destroy();
     this.infoText = null;
   }
 
@@ -257,7 +257,8 @@ export default class MainScene extends Phaser.Scene {
     } else {
       this.physics.resume();
       this.pauseBtn.setText('暫停');
-      this.children.getByName('pauseText')?.destroy();
+      const pauseEl = this.children.getByName('pauseText');
+      if (pauseEl) pauseEl.destroy();
     }
   }
     this.gameSpeed = this.gameSpeed === 1 ? 2 : 1;
@@ -426,7 +427,7 @@ export default class MainScene extends Phaser.Scene {
     if (!hasTarget) return;
 
     tower.lastSkill = time;
-    this.soundMgr?.playSkill();
+    if (this.soundMgr) this.soundMgr.playSkill();
     const id = tower.unitData.id;
     if (id === 'guanyu') this.skillGuanYu(tower);
     else if (id === 'zhaoyun') this.skillZhaoYun(tower);
