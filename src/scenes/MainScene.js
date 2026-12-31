@@ -32,6 +32,16 @@ export default class MainScene extends Phaser.Scene {
     ];
   }
 
+  preload() {
+    // 載入水墨單位圖片
+    this.load.image('guanyu', 'assets/units/guanyu.jpg');
+    this.load.image('zhaoyun', 'assets/units/zhaoyun.jpg');
+    this.load.image('zhangfei', 'assets/units/zhangfei.jpg');
+    this.load.image('huangzhong', 'assets/units/huangzhong.jpg');
+    this.load.image('zhugeliang', 'assets/units/zhugeliang.jpg');
+    this.load.image('zhouyu', 'assets/units/zhouyu.jpg');
+  }
+
   create(data) {
     this.soundMgr = new SoundManager(this);
     this.enemyTree = createEnemyBehaviorTree();
@@ -156,18 +166,11 @@ export default class MainScene extends Phaser.Scene {
   placeTower(x, y, unitData, spot) {
     spot.occupied = true;
     spot.setFillStyle(0x223322, 0.2);
-    let tower;
-    const color = unitData.color;
 
-    if (unitData.shape === 'square') {
-      tower = this.add.rectangle(x, y, 36, 36, color);
-    } else if (unitData.shape === 'triangle') {
-      tower = this.add.triangle(x, y, 0, 30, 15, 0, 30, 30, color);
-    } else if (unitData.shape === 'diamond') {
-      tower = this.add.polygon(x, y, [0, -20, 16, 0, 0, 20, -16, 0], color);
-    } else {
-      tower = this.add.circle(x, y, 18, color);
-    }
+    // 使用水墨圖片作為單位
+    let tower = this.add.image(x, y, unitData.id);
+    tower.setDisplaySize(64, 64);
+    tower.setOrigin(0.5);
 
     this.physics.add.existing(tower);
     tower.unitData = unitData;
@@ -261,8 +264,6 @@ export default class MainScene extends Phaser.Scene {
       if (pauseEl) pauseEl.destroy();
     }
   }
-
-  toggleSpeed() {
     this.gameSpeed = this.gameSpeed === 1 ? 2 : 1;
     this.physics.world.timeScale = 1 / this.gameSpeed;
     this.time.timeScale = this.gameSpeed;
