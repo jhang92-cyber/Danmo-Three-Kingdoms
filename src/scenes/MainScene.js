@@ -34,18 +34,23 @@ export default class MainScene extends Phaser.Scene {
 
   preload() {
     // 載入水墨單位圖片
-    this.load.image('guanyu', 'assets/units/guanyu.jpg');
-    this.load.image('zhaoyun', 'assets/units/zhaoyun.jpg');
+    this.load.image('guanyu', 'assets/units/guanyu.png');
+    this.load.image('zhaoyun', 'assets/units/zhaoyun.png');
     this.load.image('zhangfei', 'assets/units/zhangfei.jpg');
     this.load.image('huangzhong', 'assets/units/huangzhong.jpg');
-    this.load.image('zhugeliang', 'assets/units/zhugeliang.jpg');
+    this.load.image('zhugeliang', 'assets/units/zhugeliang.png');
     this.load.image('zhouyu', 'assets/units/zhouyu.jpg');
+    this.load.image('battle_bg', 'assets/bg/title_bg.jpg');
   }
 
   create(data) {
     this.soundMgr = new SoundManager(this);
     this.enemyTree = createEnemyBehaviorTree();
-    this.cameras.main.setBackgroundColor('#2a2a2a');
+    this.cameras.main.setBackgroundColor('#1a1612');
+    const battleBg = this.add.image(640, 360, 'battle_bg');
+    battleBg.setDisplaySize(1280, 720);
+    battleBg.setAlpha(0.55);
+    this.add.rectangle(640, 360, 1280, 720, 0x1a1612, 0.35);
 
     // 從關卡選擇取得關卡
     const levelId = (data && data.levelId) ? data.levelId : 2;
@@ -143,9 +148,11 @@ export default class MainScene extends Phaser.Scene {
     const startX = 40;
     UNIT_LIST.forEach((unit, i) => {
       const x = startX + i * 140;
-      const bg = this.add.rectangle(x, 680, 120, 60, 0x333333).setInteractive();
-      const name = this.add.text(x, 665, unit.name, { fontSize: '18px', fill: '#fff' }).setOrigin(0.5);
-      const cost = this.add.text(x, 688, `${unit.cost} 軍餉`, { fontSize: '14px', fill: '#ffd700' }).setOrigin(0.5);
+      const bg = this.add.rectangle(x, 680, 120, 68, 0x2a241c).setInteractive();
+      const portrait = this.add.image(x - 32, 680, unit.id);
+      portrait.setDisplaySize(52, 52);
+      const name = this.add.text(x + 18, 668, unit.name, { fontSize: '16px', fill: '#f3e6c8' }).setOrigin(0.5);
+      const cost = this.add.text(x + 18, 690, `${unit.cost} 軍餉`, { fontSize: '13px', fill: '#ffd700' }).setOrigin(0.5);
 
       bg.on('pointerdown', () => {
         this.selectedUnit = unit;
@@ -189,7 +196,7 @@ export default class MainScene extends Phaser.Scene {
     tower.rangeSensor = sensor;
 
     // 範圍顯示
-    this.add.circle(x, y, unitData.range, color, 0.08);
+    this.add.circle(x, y, unitData.range, unitData.color, 0.08);
 
     // 名稱標籤
     this.add.text(x, y - 28, unitData.name, { fontSize: '12px', fill: '#fff' }).setOrigin(0.5);
@@ -264,6 +271,8 @@ export default class MainScene extends Phaser.Scene {
       if (pauseEl) pauseEl.destroy();
     }
   }
+
+  toggleSpeed() {
     this.gameSpeed = this.gameSpeed === 1 ? 2 : 1;
     this.physics.world.timeScale = 1 / this.gameSpeed;
     this.time.timeScale = this.gameSpeed;
